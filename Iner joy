@@ -1,0 +1,133 @@
+/*1*/
+SELECT P.ProductName, S.SupplierName, S.Country
+FROM Products P
+INNER JOIN Suppliers S ON P.SupplierID = S.SupplierID
+WHERE P.CategoryID = 2;
+
+/*2*/
+SELECT O.OrderID, O.OrderDate, Sh.ShipperName
+FROM Orders O
+INNER JOIN Shippers Sh ON O.ShipperID = Sh.ShipperID;
+
+/*3*/
+SELECT P.ProductName, S.City
+FROM Products P
+INNER JOIN Suppliers S ON P.SupplierID = S.SupplierID
+WHERE P.Price > 50;
+
+/*4*/
+SELECT O.OrderID, Sh.ShipperName
+FROM Orders O
+INNER JOIN Shippers Sh ON O.ShipperID = Sh.ShipperID
+WHERE Sh.ShipperName = 'Speedy Express';
+
+/*5*/
+SELECT P.ProductName, S.SupplierName
+FROM Products P
+INNER JOIN Suppliers S ON P.SupplierID = S.SupplierID
+WHERE S.Country IN ('Brazil','USA');
+
+/*6*/
+SELECT O.OrderID, O.OrderDate, Sh.Phone
+FROM Orders O
+INNER JOIN Shippers Sh ON O.ShipperID = Sh.ShipperID
+WHERE YEAR(O.OrderDate) = 2023;
+
+/*7*/
+SELECT S.SupplierName, P.ProductName
+FROM Products P
+INNER JOIN Suppliers S ON P.SupplierID = S.SupplierID
+WHERE P.Price BETWEEN 10 AND 20;
+
+/*8*/
+SELECT O.OrderID, Sh.ShipperName
+FROM Orders O
+INNER JOIN Shippers Sh ON O.ShipperID = Sh.ShipperID
+ORDER BY Sh.ShipperName;
+
+/*9*/
+SELECT S.SupplierName, P.ProductName
+FROM Suppliers S
+LEFT JOIN Products P ON S.SupplierID = P.SupplierID;
+
+/*10*/
+SELECT Sh.ShipperName, COUNT(O.OrderID) AS QuantidadePedidos
+FROM Shippers Sh
+LEFT JOIN Orders O ON Sh.ShipperID = O.ShipperID
+GROUP BY Sh.ShipperName;
+
+/*11*/
+SELECT P.ProductName, S.SupplierName
+FROM Products P
+RIGHT JOIN Suppliers S ON P.SupplierID = S.SupplierID;
+
+/*12*/
+SELECT S.SupplierName, P.ProductName
+FROM Suppliers S
+LEFT JOIN Products P ON S.SupplierID = P.SupplierID
+WHERE S.Country = 'Germany';
+
+/*13*/
+SELECT O.OrderID, Sh.ShipperName
+FROM Orders O
+RIGHT JOIN Shippers Sh ON O.ShipperID = Sh.ShipperID;
+
+/*14*/
+SELECT P.ProductName, S.SupplierName, Sh.ShipperName
+FROM Orders O
+INNER JOIN OrderDetails OD ON O.OrderID = OD.OrderID
+INNER JOIN Products P ON OD.ProductID = P.ProductID
+INNER JOIN Suppliers S ON P.SupplierID = S.SupplierID
+INNER JOIN Shippers Sh ON O.ShipperID = Sh.ShipperID
+WHERE O.OrderID = 10248;
+
+/*15*/
+SELECT S.SupplierName, S.City, O.OrderDate
+FROM Suppliers S
+INNER JOIN Products P ON S.SupplierID = P.SupplierID
+INNER JOIN OrderDetails OD ON P.ProductID = OD.ProductID
+INNER JOIN Orders O ON OD.OrderID = O.OrderID
+INNER JOIN Shippers Sh ON O.ShipperID = Sh.ShipperID
+WHERE Sh.ShipperName = 'United Package';
+
+/*16*/
+SELECT S.SupplierName
+FROM Suppliers S
+INNER JOIN Products P ON S.SupplierID = P.SupplierID
+LEFT JOIN OrderDetails OD ON P.ProductID = OD.ProductID
+WHERE OD.OrderID IS NULL;
+
+/*17*/
+SELECT S.ContactName, P.ProductName
+FROM Suppliers S
+INNER JOIN Products P ON S.SupplierID = P.SupplierID
+WHERE P.CategoryID IN (1,3,5)
+AND S.Country = 'UK';
+
+/*18*/
+SELECT S.SupplierName, COUNT(DISTINCT O.OrderID) AS TotalPedidos
+FROM Suppliers S
+INNER JOIN Products P ON S.SupplierID = P.SupplierID
+INNER JOIN OrderDetails OD ON P.ProductID = OD.ProductID
+INNER JOIN Orders O ON OD.OrderID = O.OrderID
+GROUP BY S.SupplierName;
+
+/*19*/
+SELECT P.ProductName, C.CategoryName, S.SupplierName
+FROM Products P
+INNER JOIN Categories C ON P.CategoryID = C.CategoryID
+INNER JOIN Suppliers S ON P.SupplierID = S.SupplierID
+WHERE P.Price >
+(
+    SELECT AVG(Price)
+    FROM Products
+);
+
+/*20*/
+SELECT O.OrderID, S.SupplierName, Sh.ShipperName
+FROM Orders O
+INNER JOIN OrderDetails OD ON O.OrderID = OD.OrderID
+INNER JOIN Products P ON OD.ProductID = P.ProductID
+INNER JOIN Suppliers S ON P.SupplierID = S.SupplierID
+INNER JOIN Shippers Sh ON O.ShipperID = Sh.ShipperID
+ORDER BY O.OrderID;
